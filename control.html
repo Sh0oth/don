@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+background:#111;
+font-family:Segoe UI;
+color:white;
+text-align:center;
+margin-top:100px;
+}
+
+button{
+
+font-size:20px;
+padding:12px 25px;
+margin:10px;
+
+border:none;
+border-radius:10px;
+
+background:#00ffa6;
+color:black;
+
+cursor:pointer;
+
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+h1{
+margin-bottom:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Донаты (Kaspi)</h1>
+
+<button onclick="add(100)">+100</button>
+<button onclick="add(500)">+500</button>
+<button onclick="add(1000)">+1000</button>
+<button onclick="add(5000)">+5000</button>
+
+<br>
+
+<button onclick="reset()">RESET</button>
+
+<h2 id="amount">0 ₸</h2>
+
+<script>
+
+function add(v){
+
+let current = Number(localStorage.getItem("donate") || 0)
+
+current += v
+
+localStorage.setItem("donate",current)
+
+update()
+
+}
+
+function reset(){
+
+localStorage.setItem("donate",0)
+
+update()
+
+}
+
+function update(){
+
+let current = localStorage.getItem("donate") || 0
+
+document.getElementById("amount").innerText = current + " ₸"
+
+}
+
+update()
+
+</script>
+
+</body>
+</html>
